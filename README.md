@@ -4,17 +4,13 @@ In 2022, during my MEng at Imperial College London, I wrote a research proposal 
 
 The idea was that combining tumour DNA with protein markers should detect the cancer better than either one alone.
 
-## Result
+## Approach
 
-I used data from 221 patients and 182 healthy people (Cohen et al., 2017), and kept a third of them aside for the final test.
+I used public data from patients with pancreatic cancer and healthy people (Cohen et al., 2017). I selected the markers on one part of the data and kept the rest aside for the final test, so the panel was evaluated on people it had not been fitted to. I then compared the combined panel with the best panels that use only DNA or only proteins.
 
-| Panel | Patients detected | Healthy people flagged | AUC |
-|---|---|---|---|
-| DNA and proteins (KRAS, CA19-9, CEA, HGF, OPN) | 63 of 74 | 3 of 61 | 0.94 |
-| Best panel with proteins only | 52 of 74 | 3 of 61 | 0.91 |
-| Best panel with DNA only | 30 of 74 | 1 of 61 | 0.75 |
+## What I learned
 
-The combined panel found the most patients, which supports the idea. The gain in AUC over proteins alone is small, and its 95% interval includes zero, so it needs a larger group to confirm. The comparison group is also healthy people, and telling cancer apart from pancreatitis or cysts would be harder.
+The combined panel detected more patients than either type of marker alone, which supports the idea. The improvement over proteins was small and needs a larger group to confirm. The comparison is also with healthy people, whereas in the clinic the harder problem is to distinguish cancer from conditions such as pancreatitis.
 
 ## Run it
 
