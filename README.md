@@ -1,25 +1,23 @@
-# Liquid biopsy panels for pancreatic cancer
+# pdac-liquid-biopsy
 
-In 2022, during my MEng at Imperial College London, I wrote a research proposal on finding pancreatic cancer early from a blood test. It was only a plan. This repository runs it on public data.
+Cross-validated biomarker panel analysis combining circulating tumour DNA (ctDNA) and protein markers for early pancreatic cancer detection, built on public patient data from Cohen et al. (2017).
 
-The idea was that combining tumour DNA with protein markers should detect the cancer better than either one alone.
+This repository implements an MEng research proposal from Imperial College London on a held-out split, comparing a combined ctDNA-and-protein panel against single-modality baselines.
 
-## Approach
+## Method and scope
 
-I used public data from patients with pancreatic cancer and healthy people (Cohen et al., 2017). I selected the markers on one part of the data and kept the rest aside for the final test, so the panel was evaluated on people it had not been fitted to. I then compared the combined panel with the best panels that use only DNA or only proteins.
+Feature selection runs strictly inside the training split and final evaluation runs on held-out patients to avoid leakage.
 
-## What I learned
+On the public cohort, the combined panel detects more pancreatic cancer cases than ctDNA or protein markers alone, though the margin over proteins is modest and requires a larger cohort to confirm. Because the control group consists of healthy donors rather than patients with benign conditions such as pancreatitis, clinical specificity remains untested.
 
-The combined panel detected more patients than either type of marker alone, which supports the idea. The improvement over proteins was small and needs a larger group to confirm. The comparison is also with healthy people, whereas in the clinic the harder problem is to distinguish cancer from conditions such as pancreatitis.
+Full experimental details, comparisons, and limitations live in [docs/STUDY.md](docs/STUDY.md).
 
-## Run it
+## Run locally
 
 ```bash
 pip install -e .
-pdac-panel fetch    # downloads the public data
-pdac-panel run      # about one minute
+pdac-panel fetch    # downloads the public dataset
+pdac-panel run      # runs the panel comparison (~1 min)
 ```
 
-If the download fails, get Datasets S1 and S2 from the [paper](https://doi.org/10.1073/pnas.1704961114) and put them in `data/raw/`.
-
-[Methods, all the comparisons and the limits](docs/STUDY.md).
+If automatic download fails, save Datasets S1 and S2 from the [PNAS paper](https://doi.org/10.1073/pnas.1704961114) into `data/raw/`.
